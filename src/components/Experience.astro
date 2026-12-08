@@ -1,0 +1,41 @@
+---
+import type { Dictionary } from '../i18n';
+import SectionTitle from './SectionTitle.astro';
+
+interface Props {
+  t: Dictionary;
+}
+
+const { t } = Astro.props;
+const { items } = t.experience;
+const pad = (value: number) => String(value).padStart(2, '0');
+---
+
+<section class="section" id="experience">
+  <SectionTitle
+    eyebrow={t.experience.eyebrow}
+    title={t.experience.title}
+    counter={`${pad(items.length)} ${t.experience.counterLabel}`}
+  />
+
+  <div class="experience-list">
+    {
+      items.map((item, index) => (
+        <article class="experience-row">
+          <div class="experience-number">{pad(index + 1)}</div>
+
+          <div class="experience-company">
+            <h3>{item.company}</h3>
+            <p>{item.role}</p>
+          </div>
+
+          <div class="experience-content">
+            <span class="experience-period">{item.period}</span>
+            <p>{item.text}</p>
+            <span class="experience-tech">{item.tech}</span>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</section>

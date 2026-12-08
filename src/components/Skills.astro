@@ -1,0 +1,61 @@
+---
+import { coreStack } from '../data/site';
+import type { Dictionary } from '../i18n';
+import SectionTitle from './SectionTitle.astro';
+
+interface Props {
+  t: Dictionary;
+}
+
+const { t } = Astro.props;
+const pad = (value: number) => String(value).padStart(2, '0');
+
+// Two independent columns, so opening an area only pushes down the areas below it in the same column.
+const areas = t.skills.groups.map((group, index) => ({ ...group, number: pad(index + 1) }));
+const half = Math.ceil(areas.length / 2);
+const columns = [areas.slice(0, half), areas.slice(half)];
+---
+
+<section class="section" id="skills">
+  <SectionTitle eyebrow={t.skills.eyebrow} title={t.skills.title} />
+
+  <p class="skills-subtitle">{t.skills.coreTitle}</p>
+
+  <ul class="core-grid" data-stagger>
+    {
+      coreStack.map((name, index) => (
+        <li class="core-tile" style={`--i: ${index}`} data-spotlight>
+          <span class="core-index">{pad(index + 1)}</span>
+          <span class="core-name">{name}</span>
+        </li>
+      ))
+    }
+  </ul>
+
+  <p class="skills-subtitle">{t.skills.areasTitle}</p>
+
+  <div class="skill-areas">
+    {
+      columns.map((column) => (
+        <div class="skill-areas-column" data-stagger>
+          {column.map((area, index) => (
+            <details class="skill-area" style={`--i: ${index}`}>
+              <summary>
+                <span class="skill-area-index">{area.number}</span>
+                <span class="skill-area-title">{area.title}</span>
+                <span class="skill-area-count">{area.items.length}</span>
+                <span class="skill-area-toggle" aria-hidden="true" />
+              </summary>
+
+              <ul class="skill-tags">
+                {area.items.map((item, itemIndex) => (
+                  <li style={`--t: ${itemIndex}`}>{item}</li>
+                ))}
+              </ul>
+            </details>
+          ))}
+        </div>
+      ))
+    }
+  </div>
+</section>

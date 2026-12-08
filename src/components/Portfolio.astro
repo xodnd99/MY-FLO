@@ -1,0 +1,49 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getDictionary, type Lang } from '../i18n';
+import About from './About.astro';
+import Contact from './Contact.astro';
+import Education from './Education.astro';
+import Experience from './Experience.astro';
+import FeedbackModal from './FeedbackModal.astro';
+import Footer from './Footer.astro';
+import Header from './Header.astro';
+import Hero from './Hero.astro';
+import Marquee from './Marquee.astro';
+import Projects from './Projects.astro';
+import Skills from './Skills.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = getDictionary(lang);
+---
+
+<Layout lang={lang}>
+  <main class="page">
+    <div class="background" aria-hidden="true">
+      <div class="background-grid"></div>
+      <div class="background-grid background-grid-glow"></div>
+      <div class="background-glow glow-one"></div>
+      <div class="background-glow glow-two"></div>
+    </div>
+
+    <Header t={t} lang={lang} />
+    <Hero t={t} lang={lang} />
+    <Marquee />
+    <About t={t} />
+    <Experience t={t} />
+    <Skills t={t} />
+    <Projects t={t} />
+    <Education t={t} />
+    <Contact t={t} />
+    <Footer t={t} />
+    <FeedbackModal t={t} />
+  </main>
+</Layout>
+
+<script>
+  import '../scripts/main';
+</script>

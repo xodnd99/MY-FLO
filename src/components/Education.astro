@@ -1,0 +1,67 @@
+---
+import { Image } from 'astro:assets';
+import universityLogo from '../assets/images/auek-logo.png';
+import collegeLogo from '../assets/images/college-logo.png';
+import type { Dictionary } from '../i18n';
+import SectionTitle from './SectionTitle.astro';
+
+interface Props {
+  t: Dictionary;
+}
+
+const { t } = Astro.props;
+
+const schools = [
+  {
+    logo: universityLogo,
+    period: t.education.universityPeriod,
+    name: t.education.university,
+    spec: t.education.universitySpec,
+  },
+  {
+    logo: collegeLogo,
+    period: t.education.collegePeriod,
+    name: t.education.college,
+    spec: t.education.collegeSpec,
+  },
+];
+---
+
+<section class="section" id="education">
+  <SectionTitle eyebrow={t.education.eyebrow} title={t.education.title} />
+
+  <div class="education-layout">
+    <div class="education-list">
+      {
+        schools.map((school) => (
+          <article class="education-item">
+            <div class="education-logo">
+              <Image src={school.logo} alt={school.name} width={76} densities={[1, 2]} />
+            </div>
+
+            <div class="education-content">
+              <span>{school.period}</span>
+              <h3>{school.name}</h3>
+              <p>{school.spec}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <aside class="language-panel">
+      <span class="language-label">{t.education.languagesTitle}</span>
+
+      <div class="language-list">
+        {
+          t.education.languages.map((item) => (
+            <div class="language-row">
+              <span>{item}</span>
+              <span class="language-line"></span>
+            </div>
+          ))
+        }
+      </div>
+    </aside>
+  </div>
+</section>

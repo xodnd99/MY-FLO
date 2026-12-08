@@ -1,0 +1,41 @@
+---
+import type { Dictionary } from '../i18n';
+import SectionTitle from './SectionTitle.astro';
+
+interface Props {
+  t: Dictionary;
+}
+
+const { t } = Astro.props;
+const { items } = t.projects;
+---
+
+<section class="section" id="projects">
+  <SectionTitle
+    eyebrow={t.projects.eyebrow}
+    title={t.projects.title}
+    counter={`${String(items.length).padStart(2, '0')} ${t.projects.counterLabel}`}
+  />
+
+  <div class="projects-list">
+    {
+      items.map((project) => (
+        <article class="project" data-spotlight>
+          <div class="project-index">
+            <span>{project.number}</span>
+          </div>
+
+          <div class="project-heading">
+            <span class="project-type">{project.type}</span>
+            <h3>{project.title}</h3>
+          </div>
+
+          <div class="project-copy">
+            <p>{project.desc}</p>
+            <span class="project-stack">{project.stack}</span>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</section>

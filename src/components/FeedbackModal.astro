@@ -1,0 +1,66 @@
+---
+import { site } from '../data/site';
+import type { Dictionary } from '../i18n';
+
+interface Props {
+  t: Dictionary;
+}
+
+const { t } = Astro.props;
+---
+
+<div class="feedback-modal" id="feedbackModal" aria-hidden="true">
+  <div class="feedback-backdrop" id="feedbackBackdrop"></div>
+
+  <div class="feedback-dialog" role="dialog" aria-modal="true" aria-labelledby="feedbackTitle">
+    <div class="modal-top">
+      <span>{t.feedback.badge}</span>
+
+      <button class="feedback-close" id="closeFeedbackModal" type="button" aria-label={t.ui.close}>
+        ×
+      </button>
+    </div>
+
+    <div class="feedback-header">
+      <h3 id="feedbackTitle">{t.feedback.title}</h3>
+      <p>{t.feedback.text}</p>
+    </div>
+
+    <form
+      class="feedback-form"
+      id="feedbackForm"
+      action={site.formEndpoint}
+      method="POST"
+      data-sending={t.feedback.sending}
+      data-success={t.feedback.success}
+      data-error={t.feedback.error}
+    >
+      <label class="feedback-field">
+        <span>{t.feedback.contactLabel}</span>
+        <input
+          type="text"
+          name="contact"
+          placeholder={t.feedback.contactPlaceholder}
+          autocomplete="email"
+          required
+        />
+      </label>
+
+      <label class="feedback-field">
+        <span>{t.feedback.messageLabel}</span>
+        <textarea name="message" rows="5" placeholder={t.feedback.messagePlaceholder} required
+        ></textarea>
+      </label>
+
+      <!-- Spam trap: people do not see this field, bots fill it in and Formspree drops the message. -->
+      <input class="feedback-trap" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+      <button class="button button-primary modal-submit" type="submit">
+        <span data-submit-label>{t.feedback.submit}</span>
+        <span aria-hidden="true">↗</span>
+      </button>
+
+      <p class="feedback-status" id="feedbackStatus" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</div>

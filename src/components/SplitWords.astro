@@ -1,0 +1,24 @@
+---
+/**
+ * Splits a heading into words so each one can slide up in turn when its section appears.
+ * Screen readers get the plain text; the animated copy is hidden from them.
+ */
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+const words = text.split(/\s+/).filter(Boolean);
+---
+
+<span class="sr-only">{text}</span><span class="split-words" aria-hidden="true"
+  >{
+    words.map((word, index) => (
+      <>
+        <span class="word">
+          <span style={`--i: ${index}`}>{word}</span>
+        </span>{' '}
+      </>
+    ))
+  }</span
+>

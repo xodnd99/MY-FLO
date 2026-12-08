@@ -1,0 +1,65 @@
+---
+import { site } from '../data/site';
+import type { Dictionary } from '../i18n';
+import SplitWords from './SplitWords.astro';
+
+interface Props {
+  t: Dictionary;
+}
+
+const { t } = Astro.props;
+
+const links = [
+  { label: t.contact.emailLabel, value: site.email, href: `mailto:${site.email}` },
+  { label: t.contact.phoneLabel, value: site.phoneDisplay, href: `tel:${site.phone}` },
+  { label: t.contact.githubLabel, value: site.githubDisplay, href: site.github, external: true },
+  { label: t.contact.linkedinLabel, value: site.name, href: site.linkedin, external: true },
+  { label: t.contact.telegramLabel, value: site.telegramDisplay, href: site.telegram, external: true },
+  { label: t.contact.whatsappLabel, value: t.contact.whatsappValue, href: site.whatsapp, external: true },
+];
+---
+
+<section class="section contact-section" id="contact">
+  <div class="contact-main">
+    <p class="section-eyebrow" data-scramble>{t.contact.eyebrow}</p>
+    <h2>
+      <SplitWords text={t.contact.title} />
+    </h2>
+    <p class="contact-description">{t.contact.text}</p>
+
+    <button
+      class="button button-primary contact-button"
+      id="openFeedbackModal"
+      type="button"
+      aria-haspopup="dialog"
+      aria-controls="feedbackModal"
+      data-magnetic
+    >
+      <span>{t.contact.formButton}</span>
+      <span class="button-arrow" aria-hidden="true">↗</span>
+    </button>
+  </div>
+
+  <div class="contact-links">
+    {
+      links.map((link) => (
+        <a
+          href={link.href}
+          class="contact-link"
+          data-spotlight
+          {...(link.external ? { target: '_blank', rel: 'noreferrer' } : {})}
+        >
+          <span class="contact-link-label">{link.label}</span>
+          <strong>{link.value}</strong>
+          <span aria-hidden="true">↗</span>
+        </a>
+      ))
+    }
+
+    <div class="contact-link">
+      <span class="contact-link-label">{t.contact.locationLabel}</span>
+      <strong>{t.contact.locationValue}</strong>
+      <span aria-hidden="true">⌖</span>
+    </div>
+  </div>
+</section>

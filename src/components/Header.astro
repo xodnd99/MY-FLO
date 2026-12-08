@@ -1,0 +1,53 @@
+---
+import { withBase } from '../data/site';
+import { languages, pathFor, type Dictionary, type Lang } from '../i18n';
+
+interface Props {
+  t: Dictionary;
+  lang: Lang;
+}
+
+const { t, lang } = Astro.props;
+
+const sections = ['about', 'experience', 'skills', 'projects', 'education', 'contact'] as const;
+---
+
+<header class="topbar">
+  <a href="#top" class="brand">
+    <span class="brand-mark">YZ</span>
+    <span class="brand-copy">
+      <strong>YESBOL</strong>
+      <small>ENGINEERING</small>
+    </span>
+  </a>
+
+  <nav class="nav">
+    {sections.map((id) => <a href={`#${id}`}>{t.nav[id]}</a>)}
+  </nav>
+
+  <div class="topbar-actions">
+    <div class="status-dot-wrap">
+      <span class="status-dot"></span>
+      <span>ONLINE</span>
+    </div>
+
+    <div class="lang-switch" role="group" aria-label={t.ui.languageSwitch}>
+      {
+        languages.map((code) => (
+          <a
+            class:list={['lang-btn', { active: code === lang }]}
+            href={withBase(pathFor(code))}
+            hreflang={code}
+            lang={code}
+            data-lang-link={code}
+            aria-current={code === lang ? 'page' : undefined}
+          >
+            {code.toUpperCase()}
+          </a>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="scroll-progress" aria-hidden="true"></div>
+</header>

@@ -1,26 +1,107 @@
 ---
-const { title = 'Yesbol Zholdasbay | Portfolio' } = Astro.props;
+// Static Unbounded (not the variable build): its outlines are merged, so the outlined name has no stray inner lines.
+import '@fontsource/unbounded/600.css';
+import '@fontsource/unbounded/700.css';
+import '@fontsource/unbounded/800.css';
+import '@fontsource-variable/onest';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/global.css';
+import { site, withBase } from '../data/site';
+import { defaultLang, getDictionary, languages, pathFor, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = getDictionary(lang);
+
+const absolute = (path: string) => new URL(withBase(path), Astro.site).href;
+
+const canonical = absolute(pathFor(lang));
+const ogImage = absolute(site.ogImagePath);
+const alternates = languages.map((code) => ({ code, href: absolute(pathFor(code)) }));
+const englishUrl = withBase(pathFor('en'));
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  jobTitle: site.jobTitle,
+  url: absolute(''),
+  image: ogImage,
+  email: `mailto:${site.email}`,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Almaty',
+    addressCountry: 'KZ',
+  },
+  sameAs: [site.github, site.linkedin, site.telegram],
+};
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}yz-favicon.svg?v=4`} />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
-    <title>{title}</title>
+    <meta name="theme-color" content="#050505" />
+
+    <title>{t.meta.title}</title>
+    <meta name="description" content={t.meta.description} />
+    <meta name="author" content={site.name} />
+    <link rel="canonical" href={canonical} />
+    {alternates.map(({ code, href }) => <link rel="alternate" hreflang={code} href={href} />)}
+    <link rel="alternate" hreflang="x-default" href={absolute(pathFor(defaultLang))} />
+
+    <link rel="icon" type="image/svg+xml" href={withBase('yz-favicon.svg?v=4')} />
+    <link rel="sitemap" href={withBase('sitemap.xml')} />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={t.meta.title} />
+    <meta property="og:description" content={t.meta.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={t.meta.ogLocale} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t.meta.title} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={t.meta.title} />
+    <meta name="twitter:description" content={t.meta.description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+
+    {
+      lang === defaultLang && (
+        /* A visitor who chose English earlier goes straight to the English page, before anything is drawn. */
+        <script is:inline define:vars={{ englishUrl }}>
+          try {
+            if (localStorage.getItem('portfolio-lang') === 'en') {
+              window.__redirecting = true;
+              location.replace(englishUrl + location.hash);
+            }
+          } catch {}
+        </script>
+      )
+    }
+
+    <script is:inline>
+      // "js": scripts run, so the terminal may start hidden and type itself in.
+      // "no-intro": the opening animation already played in this tab; do not replay it on every language switch.
+      document.documentElement.classList.add('js');
+      // The page is about to be replaced by the English one: leave the intro for that page.
+      if (!window.__redirecting) try {
+        if (sessionStorage.getItem('intro-played')) document.documentElement.classList.add('no-intro');
+        sessionStorage.setItem('intro-played', '1');
+      } catch {}
+    </script>
   </head>
   <body>
     <slot />
   </body>
 </html>
-
-<style>
-  html,
-  body {
-    margin: 0;
-    width: 100%;
-    height: 100%;
-  }
-</style>

@@ -1,46 +1,49 @@
-# Astro Starter Kit: Basics
+# Yesbol Zholdasbay — portfolio
 
-```sh
-npm create astro@latest -- --template basics
-```
+Personal portfolio site of a System Administrator / DevOps Engineer.
+Built with [Astro](https://astro.build), published on GitHub Pages:
+**https://xodnd99.github.io/MY-FLO/** (Russian) and **https://xodnd99.github.io/MY-FLO/en/** (English).
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Commands
 
-## 🚀 Project Structure
+Requires Node.js 22.12 or newer.
 
-Inside of your Astro project, you'll see the following folders and files:
+| Command               | What it does                                             |
+| :-------------------- | :------------------------------------------------------- |
+| `npm install`         | Install dependencies                                     |
+| `npm run dev`         | Dev server at `http://localhost:4321/MY-FLO/`            |
+| `npm run build`       | Build the site into `dist/`                              |
+| `npm run preview`     | Serve the built `dist/` locally                          |
+| `npm run check`       | Type-check the code and templates                        |
+| `npm run check:links` | Check `dist/` for broken internal links (after a build)  |
+| `npm run og`          | Regenerate `public/og-image.png`, the link preview image |
+
+## Project structure
 
 ```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
+src/
+├── i18n/            texts: ru.ts (main) and en.ts — edit content here
+├── data/site.ts     contacts, links, form endpoint, CV path
+├── components/      one component per page section; Portfolio.astro assembles the page
+├── layouts/         <head>: SEO, Open Graph, structured data
+├── pages/           index.astro (/), en/index.astro (/en/), sitemap.xml, robots.txt
+├── scripts/         client code: main.ts (form, modal, menu, scroll reveal),
+│                    terminal.ts (interactive terminal), effects.ts (cursor light, counters, tilt…)
+├── styles/          global.css
+└── assets/images/   photos and logos, optimized at build time
+public/              files served as is: CV, favicon, og-image.png
+scripts/             helper scripts (link check, preview image)
 ```
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+### Common edits
 
-## 🧞 Commands
+- **Change a text, a job or a project:** edit `src/i18n/ru.ts` and the same place in `src/i18n/en.ts`.
+  The English dictionary is type-checked against the Russian one, so a missing key fails `npm run check`.
+- **Replace the CV:** put the new file at `public/cv/Yesbol-Zholdasbay-CV.pdf`.
+- **Change the key technologies** (stack tiles, running line, terminal `stack`): `coreStack` in `src/data/site.ts`.
+- **Replace the photo:** replace `src/assets/images/profile.jpg`, then run `npm run og`.
 
-All commands are run from the root of the project, from a terminal:
+## Deployment
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Every push to `main` runs `.github/workflows/deploy.yml`: type-check, build, link check, and publish to GitHub Pages.
+Dependabot (`.github/dependabot.yml`) opens pull requests for dependency updates.

@@ -1,0 +1,21 @@
+---
+import { site } from '../data/site';
+import type { Dictionary } from '../i18n';
+
+interface Props {
+  t: Dictionary;
+}
+
+const { t } = Astro.props;
+---
+
+<footer class="footer">
+  <div>
+    <strong>{site.name.toUpperCase()}</strong>
+    <span>© {new Date().getFullYear()}</span>
+  </div>
+
+  <span>{t.footer}</span>
+
+  <a href="#top">{t.ui.backToTop}</a>
+</footer>

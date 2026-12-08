@@ -1,0 +1,20 @@
+---
+import { coreStack } from '../data/site';
+
+// Decorative: the same technologies are listed in the stack section, so screen readers skip this.
+// The list is drawn twice so the loop is seamless.
+const loop = [...coreStack, ...coreStack];
+---
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    {
+      loop.map((name, index) => (
+        <span class:list={['marquee-item', { 'marquee-item-outline': index % 2 === 1 }]}>
+          {name}
+          <span class="marquee-star">✦</span>
+        </span>
+      ))
+    }
+  </div>
+</div>

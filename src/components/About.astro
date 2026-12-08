@@ -1,0 +1,42 @@
+---
+import type { Dictionary } from '../i18n';
+import SectionTitle from './SectionTitle.astro';
+
+interface Props {
+  t: Dictionary;
+}
+
+const { t } = Astro.props;
+
+const principles = [
+  [t.about.principle1, t.about.principle1Text],
+  [t.about.principle2, t.about.principle2Text],
+  [t.about.principle3, t.about.principle3Text],
+];
+---
+
+<section class="section about-section" id="about">
+  <SectionTitle eyebrow={t.about.eyebrow} title={t.about.title} />
+
+  <div class="about-layout">
+    <div class="about-copy">
+      <p class="lead">{t.about.text1}</p>
+      <p>{t.about.text2}</p>
+      <p>{t.about.text3}</p>
+    </div>
+
+    <div class="principles">
+      {
+        principles.map(([title, text], index) => (
+          <article class="principle">
+            <span class="principle-number">{String(index + 1).padStart(2, '0')}</span>
+            <div>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
