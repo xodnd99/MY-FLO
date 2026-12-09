@@ -1328,9 +1328,9 @@ animation: scanTint 6s linear infinite;
 
 .contact-link {
   display: grid;
-  grid-template-columns: 100px minmax(0, 1fr) auto;
+  grid-template-columns: 20px 96px minmax(0, 1fr) auto;
   align-items: center;
-  gap: 22px;
+  gap: 18px;
 
   min-height: 74px;
 
@@ -1368,6 +1368,31 @@ a.contact-link:hover {
 
 .contact-link > span:last-child {
   color: var(--accent);
+}
+
+.contact-link-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--dimmed);
+
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.contact-link-icon svg {
+  display: block;
+
+  width: 18px;
+  height: 18px;
+}
+
+a.contact-link:hover .contact-link-icon {
+  color: var(--accent);
+
+  transform: translateY(-1px);
 }
 
 .footer {
@@ -1960,13 +1985,22 @@ h1 {
 }
 
 .contact-link {
-  grid-template-columns: 1fr auto;
+  grid-template-columns: 20px 1fr auto;
   grid-template-areas:
-    "label end"
-    "value end";
+    "icon label end"
+    "icon value end";
   align-items: center;
-  gap: 8px 16px;
+  gap: 8px 14px;
   padding: 14px 0;
+}
+
+.contact-link-icon {
+  grid-area: icon;
+}
+
+.contact-link-icon svg {
+  width: 17px;
+  height: 17px;
 }
 
 .contact-link-label {
@@ -2613,11 +2647,17 @@ h1 {
   font-size: 11px;
 }
 
+/*
+  A chevron rather than a plus: a plus reads as "add one more", a chevron as
+  "this unfolds". It turns over when the area opens.
+*/
 .skill-area-toggle {
   position: relative;
 
-  width: 12px;
-  height: 12px;
+  width: 14px;
+  height: 14px;
+
+  transition: transform 0.3s ease;
 }
 
 .skill-area-toggle::before,
@@ -2625,23 +2665,28 @@ h1 {
   content: "";
 
   position: absolute;
-  top: 50%;
-  left: 0;
+  top: 6px;
 
-  width: 12px;
+  width: 8px;
   height: 1px;
 
   background: var(--accent);
+}
 
-  transition: transform 0.3s ease;
+.skill-area-toggle::before {
+  left: 0;
+
+  transform: rotate(45deg);
 }
 
 .skill-area-toggle::after {
-  transform: rotate(90deg);
+  left: 6px;
+
+  transform: rotate(-45deg);
 }
 
-.skill-area[open] .skill-area-toggle::after {
-  transform: rotate(0deg);
+.skill-area[open] .skill-area-toggle {
+  transform: rotate(180deg);
 }
 
 .skill-tags {
